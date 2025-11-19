@@ -1,0 +1,23 @@
+{
+  "lista_precios": {
+    "ruta_excel": "data/lista_precios.xlsx",
+
+    "excel_columns": {
+      "MARCA": "LP_Marca",
+      "Codigo": "LP_Codigo",
+      "Descripción": "LP_Descripcion",
+      "Precio": "LP_Costo",
+      "PVP": "LP_PVP_Proveedor"
+    },
+
+    "variables_generadas": [
+      { "nombre": "LP_Marca", "descripcion": "Marca del producto", "tipo": "string" },
+      { "nombre": "LP_Codigo", "descripcion": "Código SKU", "tipo": "string", "clave": true },
+      { "nombre": "LP_Descripcion", "descripcion": "Descripción del producto", "tipo": "string" },
+      { "nombre": "LP_Costo", "descripcion": "Costo en pesos argentinos", "tipo": "float", "unidad": "ARS" },
+      { "nombre": "LP_PVP_Proveedor", "descripcion": "PVP proveedor en pesos argentinos", "tipo": "float", "unidad": "ARS" }
+    ],
+
+    "moneda": "ARS"
+  }
+}

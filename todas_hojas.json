@@ -1,0 +1,310 @@
+{
+  "Parámetros_Globales": [
+    {
+      "Parámetro / nombre": "INGRESOS_BRUTOS",
+      "Valor / cuotas_texto": "0.0393",
+      "Cuotas": "",
+      "Comisión": "",
+      "Coef. Kira Dosificador": "",
+      "Coef. Resto Productos": "",
+      "Coef. Adicional": ""
+    },
+    {
+      "Parámetro / nombre": "COEF_PARA_DEDUCIR_IVA",
+      "Valor / cuotas_texto": "0.173553719",
+      "Cuotas": "",
+      "Comisión": "",
+      "Coef. Kira Dosificador": "",
+      "Coef. Resto Productos": "",
+      "Coef. Adicional": ""
+    },
+    {
+      "Parámetro / nombre": "COEF_PARA_DESCONTAR_IVA",
+      "Valor / cuotas_texto": "0.83",
+      "Cuotas": "",
+      "Comisión": "",
+      "Coef. Kira Dosificador": "",
+      "Coef. Resto Productos": "",
+      "Coef. Adicional": ""
+    },
+    {
+      "Parámetro / nombre": "MAYORISTA",
+      "Valor / cuotas_texto": "MAYORISTA",
+      "Cuotas": 1.0,
+      "Comisión": 0.0001,
+      "Coef. Kira Dosificador": 0.7,
+      "Coef. Resto Productos": 0.0,
+      "Coef. Adicional": 0.0
+    },
+    {
+      "Parámetro / nombre": "PROFESIONAL",
+      "Valor / cuotas_texto": "PROFESIONAL",
+      "Cuotas": 1.0,
+      "Comisión": 0.0001,
+      "Coef. Kira Dosificador": 0.8,
+      "Coef. Resto Productos": 0.1452,
+      "Coef. Adicional": 0.0
+    },
+    {
+      "Parámetro / nombre": "TRANSFERENCIA",
+      "Valor / cuotas_texto": "TRANSFERENCIA",
+      "Cuotas": 1.0,
+      "Comisión": 0.0001,
+      "Coef. Kira Dosificador": 0.89,
+      "Coef. Resto Productos": 0.2287,
+      "Coef. Adicional": 0.0
+    },
+    {
+      "Parámetro / nombre": "COMISION_PAGO",
+      "Valor / cuotas_texto": 0,
+      "Cuotas": 1.0,
+      "Comisión": 0.0001,
+      "Coef. Kira Dosificador": "",
+      "Coef. Resto Productos": 0.311,
+      "Coef. Adicional": 0.0
+    },
+    {
+      "Parámetro / nombre": "COMISION_1_PAGO",
+      "Valor / cuotas_texto": 1,
+      "Cuotas": 1.0,
+      "Comisión": 0.052,
+      "Coef. Kira Dosificador": 0.95,
+      "Coef. Resto Productos": 0.0,
+      "Coef. Adicional": 0.0
+    },
+    {
+      "Parámetro / nombre": "3_PAGOS",
+      "Valor / cuotas_texto": 3,
+      "Cuotas": 3.0,
+      "Comisión": 0.1972,
+      "Coef. Kira Dosificador": 1.0,
+      "Coef. Resto Productos": 0.1452,
+      "Coef. Adicional": 0.0
+    },
+    {
+      "Parámetro / nombre": "6_PAGOS",
+      "Valor / cuotas_texto": 6,
+      "Cuotas": 6.0,
+      "Comisión": 0.2807,
+      "Coef. Kira Dosificador": 1121212121.0,
+      "Coef. Resto Productos": 0.2287,
+      "Coef. Adicional": 0.0
+    },
+    {
+      "Parámetro / nombre": "9_PAGOS",
+      "Valor / cuotas_texto": 9,
+      "Cuotas": 9.0,
+      "Comisión": 0.363,
+      "Coef. Kira Dosificador": 1.28,
+      "Coef. Resto Productos": 0.311,
+      "Coef. Adicional": 0.0
+    },
+    {
+      "Parámetro / nombre": "12_PAGOS",
+      "Valor / cuotas_texto": 12,
+      "Cuotas": 12.0,
+      "Comisión": 0.4392,
+      "Coef. Kira Dosificador": 1.48,
+      "Coef. Resto Productos": 0.3872,
+      "Coef. Adicional": 0.0
+    }
+  ],
+  "Forma_Pago": [
+    {
+      "nombre": "MAYORISTA",
+      "cuotas_texto": "MAYORISTA",
+      "cuotas": 1,
+      "comision": 0.0001,
+      "coef_kira_dosificador": "0.7",
+      "coef_resto_productos": 0.0,
+      "coef_adicional": 0
+    },
+    {
+      "nombre": "PROFESIONAL",
+      "cuotas_texto": "PROFESIONAL",
+      "cuotas": 1,
+      "comision": 0.0001,
+      "coef_kira_dosificador": "0.8",
+      "coef_resto_productos": 0.1452,
+      "coef_adicional": 0
+    },
+    {
+      "nombre": "TRANSFERENCIA",
+      "cuotas_texto": "TRANSFERENCIA",
+      "cuotas": 1,
+      "comision": 0.0001,
+      "coef_kira_dosificador": "0.89",
+      "coef_resto_productos": 0.2287,
+      "coef_adicional": 0
+    },
+    {
+      "nombre": "COMISION_PAGO",
+      "cuotas_texto": 0,
+      "cuotas": 1,
+      "comision": 0.0001,
+      "coef_kira_dosificador": "(vacío o NULL)",
+      "coef_resto_productos": 0.311,
+      "coef_adicional": 0
+    },
+    {
+      "nombre": "COMISION_1_PAGO",
+      "cuotas_texto": 1,
+      "cuotas": 1,
+      "comision": 0.052,
+      "coef_kira_dosificador": "0.95",
+      "coef_resto_productos": 0.0,
+      "coef_adicional": 0
+    },
+    {
+      "nombre": "3_PAGOS",
+      "cuotas_texto": 3,
+      "cuotas": 3,
+      "comision": 0.1972,
+      "coef_kira_dosificador": 1,
+      "coef_resto_productos": 0.1452,
+      "coef_adicional": 0
+    },
+    {
+      "nombre": "6_PAGOS",
+      "cuotas_texto": 6,
+      "cuotas": 6,
+      "comision": 0.2807,
+      "coef_kira_dosificador": 1121212121,
+      "coef_resto_productos": 0.2287,
+      "coef_adicional": 0
+    },
+    {
+      "nombre": "9_PAGOS",
+      "cuotas_texto": 9,
+      "cuotas": 9,
+      "comision": 0.363,
+      "coef_kira_dosificador": "1.28",
+      "coef_resto_productos": 0.311,
+      "coef_adicional": 0
+    },
+    {
+      "nombre": "12_PAGOS",
+      "cuotas_texto": 12,
+      "cuotas": 12,
+      "comision": 0.4392,
+      "coef_kira_dosificador": "1.48",
+      "coef_resto_productos": 0.3872,
+      "coef_adicional": 0
+    }
+  ],
+  "cliente": [
+    {
+      "nombre": "MAYORISTA",
+      "cuotas_texto": "MAYORISTA",
+      "cuotas": 1,
+      "comision": 0.0001,
+      "coef_kira_dosificador": 0.7,
+      "coef_resto_productos": 0.0,
+      "coef_adicional": 0
+    },
+    {
+      "nombre": "PROFESIONAL",
+      "cuotas_texto": "PROFESIONAL",
+      "cuotas": 1,
+      "comision": 0.0001,
+      "coef_kira_dosificador": 0.8,
+      "coef_resto_productos": 0.1452,
+      "coef_adicional": 0
+    },
+    {
+      "nombre": "TRANSFERENCIA",
+      "cuotas_texto": "TRANSFERENCIA",
+      "cuotas": 1,
+      "comision": 0.0001,
+      "coef_kira_dosificador": 0.89,
+      "coef_resto_productos": 0.2287,
+      "coef_adicional": 0
+    }
+  ],
+  "Embalajes": [
+    {
+      "Embalaje": "Chico SC",
+      "Precio": 412.01
+    },
+    {
+      "Embalaje": "Chico CC",
+      "Precio": 686.68
+    },
+    {
+      "Embalaje": "SIFÓN",
+      "Precio": 686.68
+    },
+    {
+      "Embalaje": "ESPECIERO",
+      "Precio": 686.68
+    },
+    {
+      "Embalaje": "GRIFERIA-CC",
+      "Precio": 686.68
+    },
+    {
+      "Embalaje": "GRIFERIA-SC",
+      "Precio": 1030.02
+    },
+    {
+      "Embalaje": "SIN EMBALAJE",
+      "Precio": 0.0
+    },
+    {
+      "Embalaje": "BACHA CHICA-CC",
+      "Precio": 939.2
+    },
+    {
+      "Embalaje": "BACHA MEDIANA-CC",
+      "Precio": 1408.8
+    },
+    {
+      "Embalaje": "BACHA GRANDE-CC",
+      "Precio": 2258.54
+    },
+    {
+      "Embalaje": "BACHA CHICA-SC",
+      "Precio": 1408.8
+    },
+    {
+      "Embalaje": "BACHA MEDIANA-SC",
+      "Precio": 2258.54
+    },
+    {
+      "Embalaje": "BACHA GRANDE-SC",
+      "Precio": 3387.81
+    },
+    {
+      "Embalaje": "EMBALAJE CAJA TV",
+      "Precio": 3387.81
+    },
+    {
+      "Embalaje": "EMBALAJE CAJA 66-54",
+      "Precio": 2258.54
+    },
+    {
+      "Embalaje": "JUEGO ACCESORIOS-SC",
+      "Precio": 686.68
+    },
+    {
+      "Embalaje": "JUEGO ACCESORIOS-CC",
+      "Precio": 1030.02
+    },
+    {
+      "Embalaje": "MEDIANO SC",
+      "Precio": 1408.8
+    },
+    {
+      "Embalaje": "MEDIANA CC",
+      "Precio": 939.2
+    },
+    {
+      "Embalaje": "GRANDE SC",
+      "Precio": 3387.81
+    },
+    {
+      "Embalaje": "GRANDE CC",
+      "Precio": 2258.54
+    }
+  ]
+}

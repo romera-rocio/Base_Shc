@@ -1,0 +1,92 @@
+{
+  "PrecioSKU_Costo": {
+    "variables": ["Prod_CodigoABuscar", "LP_Codigos", "LP_Costos", "LP_Articulo"],
+    "formula_excel": "=SI.ERROR(BUSCARX(\"*\"&C4&\"*\"; 'LISTA DE PRECIO'!$B:$B; 'LISTA DE PRECIO'!$D:$D); BUSCARX(\"*\"&C4&\"*\"; 'LISTA DE PRECIO'!$G:$G; 'LISTA DE PRECIO'!$D:$D; 0; 2))",
+    "formula_py": "buscar_codigo(Prod_CodigoABuscar, LP_Codigos, LP_Articulo, LP_Costos)"
+  },
+  "PVP_Proveedor": {
+    "variables": ["Prod_CodigoABuscar", "LP_Codigos", "LP_PVP_Proveedor", "LP_Articulo"],
+    "formula_excel": "=SI.ERROR(BUSCARX(\"*\"&C4&\"*\"; 'LISTA DE PRECIO'!$B:$B; 'LISTA DE PRECIO'!$E:$E); BUSCARX(\"*\"&C4&\"*\"; 'LISTA DE PRECIO'!$G:$G; 'LISTA DE PRECIO'!$E:$E; 0; 2))",
+    "formula_py": "buscar_codigo(Prod_CodigoABuscar, LP_Codigos, LP_Articulo, LP_PVP_Proveedor)"
+  },
+  "PVP_Base": {
+    "variables": ["Prod_PVPProveedor", "Prod_CostoSKU", "Prod_PVPBase", "Prod_CostoManual"],
+    "formula_excel": "=SI(E11>0; E11; SI(E11 < D11; D11*G6; F5*G6)) + G11",
+    "formula_py": "(Prod_PVPProveedor if Prod_PVPProveedor > 0 else (Prod_CostoSKU * Prod_PVPBase if Prod_PVPProveedor < Prod_CostoSKU else Prod_CostoManual * Prod_PVPBase)) + Prod_PVPBase"
+  },
+  "PVP_Redondeado": {
+    "variables": ["Prod_PVPBase"],
+    "formula_excel": "=REDOND.MULT(J4; 10)",
+    "formula_py": "round(Prod_PVPBase / 10) * 10"
+  },
+  "PVP_Final_Descuento": {
+    "variables": ["Prod_PVPBase", "Prod_Descuento"],
+    "formula_excel": "= G4 * (1 - K4)",
+    "formula_py": "Prod_PVPBase * (1 - Prod_Descuento)"
+  },
+  "%Descuento": {
+    "variables": ["Prod_PVPRedondeado", "Prod_CantidadPagos", "coef_cuotas", "coef_pct"],
+    "formula_excel": "= J4 / BUSCARX(H4; coef!$B$3:$B$11; coef!$C$3:$C$11)",
+    "formula_py": "Prod_PVPRedondeado / buscar_codigo(Prod_CantidadPagos, coef_cuotas, None, coef_pct)"
+  },
+  "Valor_Cuota_Unitaria": {
+    "variables": ["Prod_PVPConCoef", "Prod_PVPRedondeado"],
+    "formula_excel": "= N4 / J4",
+    "formula_py": "Prod_PVPConCoef / Prod_PVPRedondeado"
+  },
+  "Margen_PVP": {
+    "variables": ["Prod_PVPConCoef", "Prod_CostoTotal"],
+    "formula_excel": "= N4 / Q4",
+    "formula_py": "Prod_PVPConCoef / Prod_CostoTotal"
+  },
+  "Margen_Costo": {
+    "variables": ["Prod_CostoSKU", "Prod_CostoManual", "Prod_CodigoABuscar"],
+    "formula_excel": "= SI(D11>0; D11; F5) + C11",
+    "formula_py": "(Prod_CostoSKU if Prod_CostoSKU > 0 else Prod_CostoManual) + Prod_CodigoABuscar"
+  },
+  "Costo_Total": {
+    "variables": ["Prod_PVPRedondeado", "Prod_CantidadPagos", "coef_cuotas", "coef_comision"],
+    "formula_excel": "= J4 * BUSCARX(H4; coef!$B$3:$B$11; coef!$E$3:$E$11)",
+    "formula_py": "Prod_PVPRedondeado * buscar_codigo(Prod_CantidadPagos, coef_cuotas, None, coef_comision)"
+  },
+  "Comision": {
+    "variables": ["Prod_PVPRedondeado", "Prod_CantidadPagos", "coef_cuotas", "coef_comision"],
+    "formula_excel": "= J4*(BUSCARX(H4; coef!$B$3:$B$11; coef!$E$3:$E$11))",
+    "formula_py": "Prod_PVPRedondeado * buscar_codigo(Prod_CantidadPagos, coef_cuotas, None, coef_comision)"
+  },
+  "Entrega_Gravada": {
+    "variables": ["Prod_CostoManual"],
+    "formula_excel": "= F8",
+    "formula_py": "Prod_CostoManual"
+  },
+  "Entrega_No_Gravada": {
+    "variables": ["Prod_CantidadPagos", "Prod_CostoManual", "forma_pago_default"],
+    "formula_excel": "= SI(H4 = H10; 0; F11)",
+    "formula_py": "0 if Prod_CantidadPagos == forma_pago_default else Prod_CostoManual"
+  },
+  "IVA": {
+    "variables": ["Prod_PVPRedondeado", "Prod_CostoTotal", "Prod_Comision", "Prod_EntregaGravada", "coef_iva"],
+    "formula_excel": "= (J4*coef!$D$1) - (Q4*coef!$D$1) - (R4*coef!$D$1) - (S4*coef!$D$1)",
+    "formula_py": "(Prod_PVPRedondeado * coef_iva) - (Prod_CostoTotal * coef_iva) - (Prod_Comision * coef_iva) - (Prod_EntregaGravada * coef_iva)"
+  },
+  "IIBB": {
+    "variables": ["Prod_PVPRedondeado", "ingresos_brutos_pct", "coef_descontar_iva"],
+    "formula_excel": "= J4 * coef!$F$1 * coef!$B$1",
+    "formula_py": "Prod_PVPRedondeado * ingresos_brutos_pct * coef_descontar_iva"
+  },
+  "Total_Final": {
+    "variables": ["Prod_PVPRedondeado", "Prod_Comision", "Prod_EntregaGravada", "Prod_EntregaNoGravada"],
+    "formula_excel": "= J4 - R4 - S4 - T4",
+    "formula_py": "Prod_PVPRedondeado - Prod_Comision - Prod_EntregaGravada - Prod_EntregaNoGravada"
+  },
+  "Neto": {
+    "variables": ["Prod_PVPRedondeado", "Prod_EntregaNoGravada", "Prod_IVA", "Prod_IIBB", "Prod_Comision", "Prod_EntregaGravada"],
+    "formula_excel": "= J4 - T4 - U4 - V4 - R4 - S4",
+    "formula_py": "Prod_PVPRedondeado - Prod_EntregaNoGravada - Prod_IVA - Prod_IIBB - Prod_Comision - Prod_EntregaGravada"
+  },
+  "Comision_Fija": {
+    "variables": ["Prod_PVPConCoef"],
+    "formula_excel": "= N4 / 3",
+    "formula_py": "Prod_PVPConCoef / 3"
+  }
+}

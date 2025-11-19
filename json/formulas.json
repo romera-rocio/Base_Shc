@@ -1,0 +1,79 @@
+{
+  "Prod_Descripcion": {
+    "descripcion": "Nombre comercial del producto",
+    "variables": [],
+    "formula_py": null
+  },
+
+  "Prod_SKU": {
+    "descripcion": "Código del SKU",
+    "variables": [],
+    "formula_py": null
+  },
+
+  "Prod_CostoSKU": {
+    "descripcion": "Costo del SKU buscado en la lista de precio",
+    "variables": ["Prod_CodigoABuscar", "LP_Codigos", "LP_Articulo", "LP_Costos"],
+    "formula_py": "buscar_codigo(Prod_CodigoABuscar, LP_Codigos, LP_Articulo, LP_Costos)"
+  },
+
+  "Prod_PVPProveedor": {
+    "descripcion": "PVP proveedor",
+    "variables": ["Prod_CodigoABuscar", "LP_Codigos", "LP_Articulo", "LP_PVP_Proveedor"],
+    "formula_py": "buscar_codigo(Prod_CodigoABuscar, LP_Codigos, LP_Articulo, LP_PVP_Proveedor)"
+  },
+
+  "Prod_PVPBase": {
+    "descripcion": "PVP base calculado",
+    "variables": ["Prod_PVPProveedor", "Prod_CostoSKU", "Prod_CostoManual"],
+    "formula_py": "pvp_base(Prod_PVPProveedor, Prod_CostoSKU, Prod_CostoManual)"
+  },
+
+  "Prod_PVPRedondeado": {
+    "descripcion": "PVP redondeado a múltiplos de 10",
+    "variables": ["Prod_PVPBase"],
+    "formula_py": "round_to(Prod_PVPBase, 10)"
+  },
+
+  "Prod_PVPConCoef": {
+    "descripcion": "Precio final con coeficiente de pago",
+    "variables": ["Prod_PVPRedondeado", "Prod_CantidadPagos", "coef_pct"],
+    "formula_py": "Prod_PVPRedondeado * coef_pct[Prod_CantidadPagos]"
+  },
+
+  "Prod_Comision": {
+    "descripcion": "Comisión por medio de pago",
+    "variables": ["Prod_PVPRedondeado", "Prod_CantidadPagos", "coef_comision"],
+    "formula_py": "Prod_PVPRedondeado * coef_comision[Prod_CantidadPagos]"
+  },
+
+  "Prod_EntregaGravada": {
+    "descripcion": "Costo/entrega gravada",
+    "variables": ["Prod_CostoManual"],
+    "formula_py": "Prod_CostoManual"
+  },
+
+  "Prod_EntregaNoGravada": {
+    "descripcion": "Envío no gravado",
+    "variables": ["Prod_CantidadPagos", "Prod_CostoManual", "forma_pago_default"],
+    "formula_py": "0 if Prod_CantidadPagos == forma_pago_default else Prod_CostoManual"
+  },
+
+  "Prod_IVA": {
+    "descripcion": "IVA a pagar",
+    "variables": ["Prod_PVPRedondeado", "Prod_CostoTotal", "Prod_Comision", "Prod_EntregaGravada", "coef_iva"],
+    "formula_py": "(Prod_PVPRedondeado - Prod_CostoTotal - Prod_Comision - Prod_EntregaGravada) * coef_iva"
+  },
+
+  "Prod_IIBB": {
+    "descripcion": "Ingresos brutos",
+    "variables": ["Prod_PVPRedondeado", "ingresos_brutos_pct", "coef_descontar_iva"],
+    "formula_py": "Prod_PVPRedondeado * ingresos_brutos_pct * coef_descontar_iva"
+  },
+
+  "Prod_A_Cobrar_Final": {
+    "descripcion": "A cobrar (total final)",
+    "variables": ["Prod_PVPRedondeado", "Prod_Comision", "Prod_EntregaGravada", "Prod_EntregaNoGravada"],
+    "formula_py": "Prod_PVPRedondeado - Prod_Comision - Prod_EntregaGravada - Prod_EntregaNoGravada"
+  }
+}
